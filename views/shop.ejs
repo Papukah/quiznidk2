@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <title>title</title>
+</head>
+<body>
+<%- include('partials/header') %>
+<h2><%= title %></h2>
+
+
+
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Image</th>
+    </tr>
+    <% products.forEach((product) => { %>
+        <tr>
+            <td><%= prodct.id %></td>
+            <td><%= product.name %></td>
+            <td><%= product.price %></td>
+            <td><%= product.category %></td>
+            <td>
+                <% if(product.inStock) {%>
+                    <span class="inStock">მარაგშია</span>
+                <%}else{%>
+                     <span class="notInStock">ამოწურულია</span>
+                <%}%>
+            </td>
+        </tr>
+    <%})%>
+</table>
+
+
+<%- include('partials/footer') %>
+</body>
+</html>
